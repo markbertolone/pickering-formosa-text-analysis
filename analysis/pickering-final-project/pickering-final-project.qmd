@@ -277,10 +277,13 @@ The analyses below supply the code, source checks, and pilot results that accomp
 
 ## Corpus inputs and verification
 
-::: {.content-visible when-format="html"}
-I use the 1898 scan of [*Pioneering in Formosa*](https://archive.org/details/pioneeringinform00pickrich) to check Pickering’s wording, page boundaries, OCR, and register entries. The cleaned chapter files support text analysis, and the encounter register connects passages to the episodes they describe. The first check compares the cleaned archive with the earlier chapter-page table.
+### Replicating the corpus checks
 
-The archive documents Chapters I–XIX and a separate appendix. I keep the appendix outside the chapter comparison. The start and end pages in the earlier table are PDF page numbers.
+1. **Establish the chapter boundaries.** Verify the source PDF against the recorded checksum, extract its text page by page, and locate one heading per numbered chapter after the front matter. Compare the resulting 19 page ranges with the earlier chapter-count table. The last chapter ends immediately before the appendix. Keep the PDF page numbers and the book’s printed page numbers as separate locators. [Cornell scan of the 1898 edition](https://archive.org/details/cu31924023237898)
+2. **Check the cleaned archive.** Match the index rows and file headings to Chapters I–XIX. Use the clean index’s `word_tokens` field for the chapter-length chart and preserve chapter order. The earlier PDF-extraction count includes more material, such as captions and footnotes, so record it as a separate baseline.
+3. **Check the passage links.** Look up E002, E005, E007, and E014 in the *Encounters* sheet. Confirm that the cited printed and PDF pages fall inside each entry’s ranges and that the excerpt matches the text on the cited PDF page after standardizing case and spacing. Open the scan at those pages to assess the context behind the excerpt.
+
+::: {.content-visible when-format="html"}
 
 ### Preliminary chapter-count check
 
@@ -529,6 +532,12 @@ These three occurrences show how I will code Pickering’s wording in RQ1 (Induc
 ### RQ1.1 (Inductive) — Discovery, frequencies, and spelling variants
 
 I began with 42 name forms, group labels, and place names drawn from the encounter register and passages I had reviewed. I kept this original frequency search and then ran three separate discovery searches on the PDF text of Chapters I–XIX. Each discovery search generated its own candidates before consulting the starting list or the results of the other searches. I checked selected new wordings in context and applied the same frequency rules to the original and additional wordings.
+
+**Replication steps for RQ1 (Inductive)**
+
+1. Use the verified chapter boundaries to extract the PDF text of Chapters I–XIX. For the frequency count, normalize apostrophes and whitespace, join names split at a hyphen across lines, and keep the PDF page for each hit. Match each complete wording case-insensitively at letter boundaries.
+2. Run `pickering_actor_discovery.py` on the page-linked text to generate candidates with spaCy, capitalization patterns, and social-role phrases. Use the reviewed wordings in `pickering-actor-frequency-audit.csv` to check whether each method recovered the complete wording. Count the occurrences separately with the frequency search in step 1.
+3. Confirm that the 42 starting counts still agree and that all 29 additions occur in the source text. A wording enters an exclusive list when exactly one method recovers it. Use the page and note in the audit file to check any proposed identification against the scan. For a hit such as *native*, review the surrounding passage to establish the referent before treating it as an actor mention.
 
 ::: {.content-visible when-format="html"}
 
@@ -807,6 +816,13 @@ knitr::kable(native_mentions)
 
 ## RQ2 (Inductive) — Phrase frequencies and chapter heatmap
 
+**Replication steps for RQ2 (Inductive)**
+
+1. For phrase counts, take supporting excerpts from register rows marked `Episode` or `Episode and recurring`. Normalize case, whitespace, apostrophes, and hyphens. Drop empty and duplicate excerpts before counting.
+2. Count contiguous two- and three-word phrases within each excerpt. Break the phrase at punctuation or numbers, keep internal apostrophes and hyphens, and screen out phrases made entirely of English Snowball stopwords. Count total occurrences and distinct excerpts separately. Keep phrases found in at least two excerpts. As a spot check, *with a guide* appears in records E029 and E032.
+3. For the vocabulary comparison, read each cleaned chapter as a separate document. Remove the first two heading lines and English Snowball stopwords. Divide each word count by the chapter's total retained words, then multiply by the natural log of 19 divided by the number of chapters where that word appears.
+4. Within each chapter, rank terms with a positive weight and at least three occurrences. Break ties by count, then alphabetically. Verify that all 19 chapters have three ranked terms and plot each distinct first-ranked term against the weights for all chapters.
+
 ::: {.content-visible when-format="html"}
 ### RQ2.1 (Inductive) Recurring phrases in encounter excerpts
 
@@ -948,6 +964,10 @@ For example, *pu-li-sang* ranks first in Chapters XII and XIII, where this spell
 
 I run the existing Lab 5 six-category dictionary on one supporting excerpt per register entry recorded solely as an Episode.  The excerpts vary in length and sometimes omit the acting party or surrounding action.  A flag identifies wording to review.  The contextual check below compares those excerpt-level flags with Indigenous actions documented on the cited pages.
 
+1. **Prepare the episode excerpts.** Select rows whose record type is exactly `Episode` and whose supporting excerpt is present. Check that the record IDs are unique and that no two excerpts become identical after case and whitespace normalization.
+2. **Apply the fixed dictionary.** Tokenize each excerpt with punctuation retained and match the six categories using case-insensitive wildcard patterns. Mark a category once per excerpt whenever one or more patterns match.
+3. **Check the screening counts.** Compare the number of flagged excerpts in each category with the total number screened. Count an excerpt once in the overall flagged total even if it has several category flags.
+
 ```{r}
 #| label: rq3-dictionary-pilot
 lab5_patterns <- list(
@@ -1030,6 +1050,10 @@ The Lab 5 dictionary flagged **`r sum(rowSums(hit_matrix) > 0)` of `r nrow(hit_m
 
 For this diagnostic check, Codex reviewed the cited pages for eight entries drawn to illustrate clear cases, ambiguous wording, and missed responses.  The contextual labels are provisional readings of the Indigenous actor’s action within the focal passage.  The dictionary uses the original excerpts and original rules.  The two sources of evidence differ in scope.  For example, an excerpt can describe the U.S. force’s retreat, while the surrounding passage shows the Indigenous defenders’ armed resistance.  This purposively selected set supports an error diagnosis and sample shares.  A separately annotated evaluation set remains necessary for estimating accuracy across the corpus.
 
+1. **Review the same eight passages.** Use the register to locate E002, E022, E026, E047, E061, E070, E073, and E082 in the scan. Identify the Indigenous actor and record every response category supported by the focal action. Leave the response blank when none applies.
+2. **Match flags and readings by record ID.** For each category, tally passages where the flag and contextual reading agree on its presence, where only the flag identifies it, and where only the contextual reading identifies it.
+3. **Reproduce the contextual shares.** Divide each contextual count by eight. Inspect mismatches against the cited pages to check whether the excerpt omitted the action or the keyword referred to a different actor or activity.
+
 ```{r}
 #| label: rq3-dictionary-context-check
 response_categories <- names(lab5_patterns)
@@ -1103,6 +1127,9 @@ knitr::kable(context_evidence, format = "pipe")
 
 The evidence table distinguishes who acted and where.  Its external-only example describes Dutch colonial authorities establishing local administration (E005).  Other passages depict Indigenous defenders and external forces taking action in the same encounter (E073), or Indigenous and external authorities participating in a single agreement (E087).  The comparison set below includes only encounters with an identifiable Indigenous response to a non-Indigenous party.
 
+1. **Locate the focal passage.** Record the register ID, chapter, printed page, and PDF page so a second reader can inspect the same evidence.
+2. **Attribute each political act.** If a passage describes actions by more than one actor, record the actor and action separately. For E073, the landing belongs to the U.S. force and the armed response to the Ko-a-lut defenders.
+
 ::: {.content-visible when-format="html"}
 | Evidence | Actor taking action | Political action described | Context decision |
 | --- | --- | --- | --- |
@@ -1118,6 +1145,10 @@ The evidence table distinguishes who acted and where.  Its external-only example
 ### RQ4.2–RQ4.3 (Deductive) — Comparison across encounter contexts
 
 Codex reviewed the South Cape narrative in Chapters XV–XVI (E069–E090, excluding the unrelated E088).  The comparison includes discrete encounters with a documented Indigenous act directed toward, with, or against a government representative or authorized delegate in the focal episode.  It joins the Tilasok bargaining and release records as one encounter (E083 and E085).  Earlier military actions, nationality, and reports of a possible future action do not establish state participation in a focal episode.  Two comparison cases anchor the nonstate actor categories: Bangkah’s local waterworks labourers (E002) and Pickering’s commercial expedition at Kong-a-na (E047).  The actor-type grouping records the focal counterparty, including cases where residents or traders also played supporting roles in a state encounter.
+
+1. **Define the comparison rows.** Record one row per focal encounter. Check each row against the register and its cited pages, including both register entries for the combined Tilasok encounter.
+2. **Code the participants and responses.** Record the focal counterparty and count the states whose representatives or delegates took part in the focal action. Apply every supported Indigenous response category to the row.
+3. **Reproduce both sets of denominators.** Compare one local-resident case, one private-trader case, and five state-contact cases in the first table. In the second, compare the four one-power encounters with the one multiple-power encounter. In each group, divide the number of encounters with each response by the number of encounters in that group.
 
 ```{r}
 #| label: rq4-coded-encounters
@@ -1172,11 +1203,11 @@ knitr::kable(comparison_evidence, format = "pipe",
 
 The spaCy pilot becomes a scored evaluation of the 64 **Episode** excerpts used by the dictionary pilot. The unit is one mention at a specific position in an excerpt. The reference includes named people, communities or other named groups, institutions, and political entities where the name refers to a participant. An unnamed role, a generic descriptor, a place used only as a location, or a collective name used only for a language is outside this scope. The annotation marks the name as printed, excluding courtesy titles and generic labels and keeping internal hyphens. It covers names visible in the excerpt. Codex drafted the reference by reading the excerpts separately from the prediction table. **The labels and scores are provisional pending author review.**
 
-### RQ5 (Elective extension) — Evaluation rules
+### RQ5 (Elective extension) — Replicating the named actor evaluation
 
-I score a prediction as an exact match when its excerpt ID, start, and end match the reference. The type-aware score also requires a corresponding spaCy label. The evaluation maps named persons to `PERSON`, named social or ethnocultural groups to `NORP`, named institutions to `ORG`, and named polities to `GPE`. The categories describe each mention’s role in the text. I record Indigenous affiliation separately where the context supports it. Precision is the share of candidate spans that match, recall is the share of reference mentions recovered, and F1 is their harmonic mean. I keep partial names in the error table.
-
-For comparison, I apply a case-insensitive whole-label search with the **42 starting wordings from RQ1 (Inductive)**, then combine those spans with spaCy's candidates. This fixed list includes place names and descriptive labels, whose matches still have to qualify as actor mentions in context. The list came from the register and earlier reading, so this comparison measures how much a known spelling list helps on these excerpts. A list match contributes a span to the comparison and has no model-assigned type.
+1. **Fix the sample and the reference.** Use the same 64 register excerpts as the dictionary pilot. Check each row of `pickering-ner-reference.csv` against its excerpt ID and character positions. Count characters from zero and stop just before the end position. This preserves the full printed span, including internal hyphens. Record Indigenous affiliation separately where the context supports it.
+2. **Run the two candidate searches.** Apply the recorded spaCy `en_core_web_sm` model to each excerpt and retain the actor-like candidate labels with their spans. Separately, search the excerpts for whole-label matches to the **42 starting wordings from RQ1 (Inductive)**, ignoring case and standardizing apostrophe shapes. Compare spaCy and the fixed list separately, then combine them, counting a span found by both methods once. The fixed list came from earlier reading and the register, so this tests recovery using known spellings.
+3. **Score the results against the reference.** Require the same excerpt ID, start, and end for an exact span. For the type-aware spaCy score, also require the expected label. The evaluation maps persons to `PERSON`, social or ethnocultural groups to `NORP`, institutions to `ORG`, and polities to `GPE`. Compute precision from candidate spans, recall from reference mentions, and F1 as their harmonic mean. Use the excerpt-level evidence in the HTML report to check partial names, wrong types, and missed mentions against the register.
 
 ```{r}
 #| label: rq5-ner-evaluation
@@ -1378,11 +1409,14 @@ if (!is.null(ner_results)) {
 
 ## Reproducing the analysis
 
-The Quarto source produces a code-visible HTML report and a code-hidden Typst PDF. Run `quarto render pickering-final-project.qmd --to html` and `quarto render pickering-final-project.qmd --to typst` from the source directory. The analysis uses the chapter count table, the cleaned text archive, the source PDF, the encounter register, the actor audit file, and `pickering-ner-reference.csv`. `PICKERING_CORPUS_ZIP`, `PICKERING_SOURCE_PDF`, `PICKERING_ENCOUNTER_REGISTER`, and `PICKERING_NER_PYTHON` allow the reader to supply local paths. The Python executable used for discovery and the entity recognition evaluation needs spaCy and the `en_core_web_sm` model.
+1. **Assemble the inputs.** Start with the professor’s Quarto ZIP and keep its folder structure. The `data` folder contains the exact scan, cleaned text archive, and encounter workbook. The `analysis` folder contains the chapter-count table, two manuscript figures, actor audit, NER reference CSV, and the analysis code.
+2. **Point Quarto to the inputs and Python.** Set `PICKERING_SOURCE_PDF`, `PICKERING_CORPUS_ZIP`, and `PICKERING_ENCOUNTER_REGISTER` to the three files in `data`. Point `PICKERING_NER_PYTHON` at the interpreter with spaCy and `en_core_web_sm` installed. The package’s `docs/reproducing.md` gives the software versions and PowerShell commands.
+3. **Render both reports.** From `analysis/pickering-final-project`, run `quarto render pickering-final-project.qmd --to all`. The HTML shows the executable chunks and searchable evidence. The Typst PDF presents the shared procedures, figures, and results with the chunks hidden.
+4. **Compare the outputs.** Use the chapter-length chart, audit totals, evaluation tables, and encounter IDs as check points against the packaged `results` copies. Work backward from a reported row to its register excerpt or chapter file to check how it was counted or coded.
 
 ## Appendix — Encounter register {#encounter-register}
 
-The register reproduces all **`r nrow(register)` records** from the workbook’s *Encounters* sheet in ID order. It includes **`r sum(register[["Record type"]] == "Episode")`** records classified as *Episode*, alongside entries for recurring accounts, aggregated accounts, and other evidence. Each entry retains its record type. The code for RQ3 (Deductive) and RQ4 (Deductive) documents which records enter each analysis. Printed pages use the book’s numbering, and PDF pages use the scan file’s numbering. The register distinguishes Pickering’s descriptions from proposed identifications and evidence notes. [1898 source scan](https://archive.org/details/pioneeringinform00pickrich)
+The register reproduces all **`r nrow(register)` records** from the workbook’s *Encounters* sheet in ID order. It includes **`r sum(register[["Record type"]] == "Episode")`** records classified as *Episode*, alongside entries for recurring accounts, aggregated accounts, and other evidence. Each entry retains its record type. The code for RQ3 (Deductive) and RQ4 (Deductive) documents which records enter each analysis. Printed pages use the book’s numbering, and PDF pages use the scan file’s numbering. The register distinguishes Pickering’s descriptions from proposed identifications and evidence notes. [Cornell scan of the 1898 edition](https://archive.org/details/cu31924023237898)
 
 ::: {.content-visible when-format="html"}
 Open a record to see its supporting excerpt and all workbook fields. Search by ID, chapter, record type, name, or wording in the full record.
