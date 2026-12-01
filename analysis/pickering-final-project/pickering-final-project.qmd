@@ -29,7 +29,7 @@ crossref:
 
 ## Abstract
 
-*Taiwan’s Indigenous Peoples survived centuries of interaction with competing imperial powers.  Their historical communities variously resisted, accommodated, avoided, cooperated with, and fought these foreign incursions.  These First Peoples of Formosa (Taiwan) present an opportunity to examine historical Indigenous strategic behavior.  This project represents a small puzzle piece in the overall search for archetypal Indigenous responses to external power across history.  Drawing on secondary history sources, the project applies an emerging conceptual framework to Pickering’s (1898) Pioneering in Formosa as a primary source corpus.  Through text-analytic methods, the study identifies and characterizes passages depicting Indigenous interactions with external actors during the nineteenth century.  A separate Quarto document combines actor-label frequencies, recurring phrase analysis, and term frequency–inverse document frequency in R and Python coding languages.  The code concludes by sorting selected encounters via a six-category dictionary and attempts a named entity recognition pilot for Pickering’s Victorian memoir.*
+*Taiwan’s Indigenous Peoples survived centuries of interaction with competing imperial powers.  Their historical communities variously resisted, accommodated, avoided, cooperated with, and fought these foreign incursions.  These First Peoples of Formosa (Taiwan) present an opportunity to examine historical Indigenous strategic behavior.  This project represents a small puzzle piece in the overall search for archetypal Indigenous responses to external power across history.  Drawing on secondary history sources, the project applies an emerging conceptual framework to Pickering’s (1898) Pioneering in Formosa as a primary source corpus.  Through text-analytic methods, the study identifies and characterizes passages depicting Indigenous interactions with external actors during the nineteenth century.  A separate Quarto document combines actor-label frequencies, recurring phrase analysis, and term frequency–inverse document frequency in R and Python coding languages.  The code concludes by sorting selected encounters via a six-category dictionary and evaluates named entity recognition on selected excerpts from Pickering’s Victorian memoir.*
 
 **Keywords:** Taiwan, Formosa, Indigenous, Native, First Peoples.
 
@@ -91,7 +91,7 @@ These arguments suggest that Indigenous responses varied with the terms of incor
 
 # 4. Operationalized Research Questions
 
-This project examines representations of Indigenous actors and their responses to external power Pickering’s (1898) *Pioneering in Formosa*.  The research design follows the six phases of the Cross-Industry Standard Process for Data Mining (CRISP-DM): understanding and research purpose; data understanding; data preparation; modeling; evaluation; and deployment.  The conceptual framework proposes draft response categories for contextual comparisons.  The memoir supports descriptive analysis of Pickering’s representations, but it cannot independently establish Indigenous motives or causal explanations.  I use the discrete encounter as the unit of political comparison, with page-linked passages of evidence as who acted, what they did, and which powers participated.
+This project examines representations of Indigenous actors and their responses to external power Pickering’s (1898) *Pioneering in Formosa*.  The research design follows the six phases of the Cross-Industry Standard Process for Data Mining (CRISP-DM): understanding and research purpose; data understanding; data preparation; modeling; evaluation; and deployment.  The conceptual framework defines response categories for contextual comparisons.  The memoir supports descriptive analysis of Pickering’s representations, but it cannot independently establish Indigenous motives or causal explanations.  I use the discrete encounter as the unit of political comparison, with page-linked passages of evidence as who acted, what they did, and which powers participated.
 
 I drafted the following five research questions via significant iteration with ChatGPT and Claude large-language models across several months: two inductive, two deductive, and one elective extension (OpenAI, 2026; Anthropic, 2026).
 
@@ -153,13 +153,13 @@ For RQ2 (Inductive), I counted contiguous bigrams and trigrams within distinct s
 
 ## 5.3. Deductive analysis
 
-For RQ3 (Deductive), I applied the existing six-category dictionary to supporting excerpts from register entries classified as discrete episodes.  The categories were armed resistance, withdrawal or avoidance, accommodation, selective cooperation, alliance, and brokerage.  Dictionary matches flagged wording for contextual review.  More than one response category can apply to the same passage when the evidence supports each.  The planned evaluation will compare dictionary flags with researcher coding of complete passages in a held-out sample that includes both flagged and unflagged cases.
+For RQ3 (Deductive), I applied the existing six-category dictionary to supporting excerpts from register entries classified as discrete episodes.  The categories were armed resistance, withdrawal or avoidance, accommodation, selective cooperation, alliance, and brokerage.  Dictionary matches flagged wording for contextual review.  More than one response category can apply to the same passage when the evidence supports each.  The Quarto supplement compares dictionary flags with contextual codes for eight selected passages that include flagged and unflagged cases.
 
 For RQ4 (Deductive), I reviewed selected encounters against the source scan and coded who acted, what action Pickering described, and which external powers participated.  The procedure distinguishes state representatives from settlers, traders, and other participants where the text permits.  A state counts as a participant when the episode documents its involvement.  An encounter identifier links repeated or adjacent accounts of the same episode.  Comparisons of response shares by actor type or number of external powers require applying these rules consistently across the encounter set.
 
 ## 5.4. Elective extension and reproducibility
 
-For RQ5 (Elective extension), I applied Python’s pretrained spaCy en\_core\_web\_sm named entity recognition model to the episode excerpts.  I retained the predicted text spans, entity labels, and excerpt identifiers for review.  The planned evaluation will compare the predictions with manually annotated mentions and assess whether the model found the full name and assigned the appropriate category.
+For RQ5 (Elective extension), I applied Python’s pretrained spaCy en\_core\_web\_sm named entity recognition model to the episode excerpts.  I retained the predicted text spans, entity labels, and excerpt identifiers.  The Quarto supplement compares predictions against AI-assisted reference annotations and reports exact-span and type-aware scores for the selected excerpts.
 
 I used R for corpus preparation, text analysis, dictionary screening, and visualization, and Python for named entity recognition.  The code-visible Quarto report brings the two workflows together and records the steps needed to reproduce the tables and figures.  The curated public GitHub repository provides a venue for sharing selected materials from that workflow.
 
@@ -193,7 +193,7 @@ In Chapter XVI, Pickering describes Tok-e-tok making his mark on an agreement in
 
 ## 6.5. RQ5 (Elective extension)—Named entity recognition
 
-The spaCy pilot surfaced candidate names and exposed two problems with automated extraction from historical text.  The model classified Bangas as a person in excerpts where it actually names a community. It also extracted Ko from Ko-a-luts, returning only part of the name.  These examples distinguish errors in classification from errors in identifying the full name.  They show where model output can help locate candidates for review.  Measuring accuracy requires a manually annotated sample of eligible mentions.
+The spaCy pilot surfaced candidate names and exposed two problems with automated extraction from historical text.  The model classified Bangas as a person in excerpts where it actually names a community. It also extracted Ko from Ko-a-luts, returning only part of the name.  These examples distinguish errors in classification from errors in identifying the full name.  They show where model output can help locate candidates for review.  The Quarto supplement reports extraction scores against the reference annotations for the selected excerpts.
 
 # 7. Discussion and Recommendations for Future Research
 
@@ -396,7 +396,7 @@ ggplot2::ggplot(chapter_plot, ggplot2::aes(Chapter, Tokens)) +
 ```
 
 ::: {.content-visible when-format="html"}
-During passage review, I will preserve Pickering’s labels and document any sourced modern identification.  I will resolve each use of *native* in context, keep unresolved referents visible, and record actor mentions, actions, and encounter participation independently.
+The passage-review procedure preserves Pickering’s labels and documents sourced modern identifications.  Contextual coding distinguishes the referents of *native* where the passage supports an identification, allows an unresolved category, and records actor mentions, actions, and encounter participation separately.
 
 ### Chapter boundaries in the scan
 
@@ -503,11 +503,11 @@ knitr::kable(data.frame(
 ), format = "pipe")
 ```
 
-All **`r sum(excerpt_matches)` sampled excerpts** matched their cited pages. The surrounding text describes displaced Indigenous people and Chinese labourers (E002), Dutch administration and Indigenous communities (E005), and Christian converts helping the Dutch resist (E007). E014 establishes religious affiliation, while the phrase leaves Indigenous or Chinese identification unresolved. Other passages cited by those entries and the rest of the register still need review.
+All **`r sum(excerpt_matches)` sampled excerpts** matched their cited pages. The surrounding text describes displaced Indigenous people and Chinese labourers (E002), Dutch administration and Indigenous communities (E005), and Christian converts helping the Dutch resist (E007). E014 establishes religious affiliation, while the phrase leaves Indigenous or Chinese identification unresolved. The page-match result covers the sampled excerpts and their cited pages.
 
 ### Coding *native* in context
 
-These three occurrences show how I will code Pickering’s wording in RQ1 (Inductive). I retain the original phrase and its page reference, then record the contextual interpretation.
+These three examples illustrate the contextual coding rules for Pickering’s wording in RQ1 (Inductive). I retain the original phrase and its page reference, then record the contextual interpretation.
 
 | Chapter | Printed / PDF page | Pickering’s wording | Proposed referent | Context for the decision |
 | --- | --- | --- | --- | --- |
@@ -515,15 +515,15 @@ These three occurrences show how I will code Pickering’s wording in RQ1 (Induc
 | VII | 79 / 121 | “native Christians” | Affiliation unresolved | The phrase identifies Catholic and Protestant converts during the camphor troubles. The surrounding discussion covers multiple communities. |
 | VII | 80 / 122 | “The native Chinese” | Local Chinese people | Pickering explicitly identifies them as Chinese and says they knew their own officials. The page image shows printed page 80, which the embedded text can misread as “8o.” |
 
-## Analysis and validation plan
+## Analysis, validation, and outputs
 
-| Question | Evidence and checks | Planned output |
+| Question | Evidence and checks | Output |
 | --- | --- | --- |
 | RQ1 (Inductive) | Discover actor wording through three unseeded searches. Check selected candidates in context, recount exact forms, and document identity evidence. | Discovery comparison, page-linked frequencies, and actor identification leads |
 | RQ2 (Inductive) | Verified encounter passages for contiguous n-grams and chapter texts for TF-IDF.  Record tokenization and chapter scope.  | Phrase frequencies and chapter-term heatmap |
 | RQ3 (Deductive) | Apply the fixed dictionary to registered excerpts and compare selected flags and non-flags with contextual coding. | Screening totals, diagnostic response shares, and mismatches |
 | RQ4 (Deductive) | Code page-linked actions, focal counterparties, and documented participation under a fixed inclusion rule. | Passage evidence and response counts with group denominators |
-| RQ5 (Elective extension) | Review spaCy predictions in context for incorrect boundaries and categories. | Examples of span and classification errors |
+| RQ5 (Elective extension) | Compare spaCy and the spelling list with reference annotations for the same excerpts. | Extraction scores, coverage by affiliation, and examples of span and classification errors |
 
 :::
 
@@ -800,7 +800,7 @@ names(native_by_chapter) <- c("Chapter", "Candidate occurrences")
 knitr::kable(native_by_chapter)
 ```
 
-The text-layer search found **`r nrow(native_mentions)` candidate occurrences** of *native* and *natives*. The three examples above establish how to handle distinct referents. I will use the page-linked contexts below to review the remaining hits.
+The text-layer search found **`r nrow(native_mentions)` candidate occurrences** of *native* and *natives*. The three examples above establish how to handle distinct referents. The page-linked contexts show where each candidate occurs and provide the wording needed for attribution.
 
 <details>
 <summary>Review every candidate occurrence of native or natives</summary>
@@ -886,7 +886,7 @@ if (nrow(rq2_recurring) > 0L) {
 }
 ```
 
-The analysis covers **`r length(rq2_excerpts)` distinct excerpts**. Across them, **`r sum(rq2_recurring$Words == 2L)` bigrams** and **`r sum(rq2_recurring$Words == 3L)` trigrams** appeared in two or more excerpts. The table shows up to ten of each. For example, *with a guide* appears in E029 and E032, which record separate offers of assistance in Chapter X. Excerpt counts show how widely a phrase recurs within this selection. I will check the surrounding passages before interpreting recurring wording.
+The analysis covers **`r length(rq2_excerpts)` distinct excerpts**. Across them, **`r sum(rq2_recurring$Words == 2L)` bigrams** and **`r sum(rq2_recurring$Words == 3L)` trigrams** appeared in two or more excerpts. The table shows up to ten of each. For example, *with a guide* appears in E029 and E032, which record separate offers of assistance in Chapter X. Excerpt counts show how widely a phrase recurs within this selection. The linked passages provide the context for interpreting recurring wording.
 
 ### RQ2.2 (Inductive) Distinctive chapter vocabulary
 
@@ -1044,11 +1044,11 @@ knitr::kable(data.frame(
 ), row.names = FALSE)
 ```
 
-The Lab 5 dictionary flagged **`r sum(rowSums(hit_matrix) > 0)` of `r nrow(hit_matrix)` episode excerpts**. The category counts can overlap. For example, the lab dictionary can flag wording that describes an external actor, so each flag still needs an actor and action check.
+The Lab 5 dictionary flagged **`r sum(rowSums(hit_matrix) > 0)` of `r nrow(hit_matrix)` episode excerpts**. The category counts can overlap. A flag can describe an external actor’s action, so the comparison treats dictionary hits as screening results.
 
 ### RQ3.1–RQ3.2 (Deductive) — Contextual check of the dictionary
 
-For this diagnostic check, Codex reviewed the cited pages for eight entries drawn to illustrate clear cases, ambiguous wording, and missed responses.  The contextual labels are provisional readings of the Indigenous actor’s action within the focal passage.  The dictionary uses the original excerpts and original rules.  The two sources of evidence differ in scope.  For example, an excerpt can describe the U.S. force’s retreat, while the surrounding passage shows the Indigenous defenders’ armed resistance.  This purposively selected set supports an error diagnosis and sample shares.  A separately annotated evaluation set remains necessary for estimating accuracy across the corpus.
+For this diagnostic check, Codex reviewed the cited pages for eight entries drawn to illustrate clear cases, ambiguous wording, and missed responses.  The contextual labels record how the Indigenous actor’s action was interpreted in each focal passage.  The dictionary uses the original excerpts and original rules.  The two sources of evidence differ in scope.  For example, an excerpt can describe the U.S. force’s retreat, while the surrounding passage shows the Indigenous defenders’ armed resistance.  This purposively selected set supports error diagnosis and sample-level shares.  All diagnostic results apply to these eight passages.
 
 1. **Review the same eight passages.** Use the register to locate E002, E022, E026, E047, E061, E070, E073, and E082 in the scan. Identify the Indigenous actor and record every response category supported by the focal action. Leave the response blank when none applies.
 2. **Match flags and readings by record ID.** For each category, tally passages where the flag and contextual reading agree on its presence, where only the flag identifies it, and where only the contextual reading identifies it.
@@ -1136,7 +1136,7 @@ The evidence table distinguishes who acted and where.  Its external-only example
 | [E002](#encounter-E002), III, printed 34 / PDF 66 | Chinese waterworks builders | Destroy an Indigenous hamlet and drive people uphill. | Local Chinese actors. The passage gives no indication that the builders acted for a state. |
 | [E002](#encounter-E002), III, printed 34 / PDF 66 | Displaced Indigenous inhabitants | Attack the waterworks labourers. | Attribute the action to the displaced inhabitants. Community name unresolved. |
 | [E005](#encounter-E005), IV, printed 41 / PDF 75 | Dutch colonial authorities | Appoint officers to administer laws under the governor. | Political action by representatives of an external power. The passage also names Japan in a separate discussion of trade. |
-| [E007](#encounter-E007), IV, printed 45 / PDF 79 | Christian converts aligned with the Dutch | Assist the Dutch resistance. | Record the assistance and review Indigenous group identification using the linked narrative before aggregation. |
+| [E007](#encounter-E007), IV, printed 45 / PDF 79 | Christian converts aligned with the Dutch | Assist the Dutch resistance. | The passage describes the converts’ assistance. Their community affiliation is unresolved. |
 | [E070](#encounter-E070), XV, printed 179 / PDF 239 | British captain and consul | Go ashore to investigate, then withdraw after being fired on. | Britain is the external state represented in this landing. The wider shipwreck narrative supplies separate context. |
 | [E073](#encounter-E073), XV, printed 180–182 / PDF 240–242 | U.S. sailors and Marines, and Ko-a-lut defenders | The U.S. force lands at South Cape. The Ko-a-luts resist, and the force withdraws after Commander Mackenzie is killed. | Political action by an external state and an Indigenous response. Pickering participates as an interpreter. |
 | [E087](#encounter-E087), XVI, printed 197 / PDF 257 | Tok-e-tok, Qing sub-prefect, U.S. consul, and other signatories | Formalize an agreement. | Indigenous and external-state political action. The Qing and United States are represented. Pickering’s nationality alone does not establish British state participation. |
@@ -1201,7 +1201,7 @@ knitr::kable(comparison_evidence, format = "pipe",
 
 ## RQ5 (Elective extension) — Evaluating named actor extraction
 
-The spaCy pilot becomes a scored evaluation of the 64 **Episode** excerpts used by the dictionary pilot. The unit is one mention at a specific position in an excerpt. The reference includes named people, communities or other named groups, institutions, and political entities where the name refers to a participant. An unnamed role, a generic descriptor, a place used only as a location, or a collective name used only for a language is outside this scope. The annotation marks the name as printed, excluding courtesy titles and generic labels and keeping internal hyphens. It covers names visible in the excerpt. Codex drafted the reference by reading the excerpts separately from the prediction table. **The labels and scores are provisional pending author review.**
+The named actor extraction pilot compares spaCy and a fixed spelling list on the 64 **Episode** excerpts used by the dictionary screening. The unit is one mention at a specific position in an excerpt. The reference includes named people, communities or other named groups, institutions, and political entities where the name refers to a participant. An unnamed role, a generic descriptor, a place used only as a location, or a collective name used only for a language is outside this scope. The annotation marks the name as printed, excluding courtesy titles and generic labels and keeping internal hyphens. It covers names visible in the excerpt. Codex produced the reference annotations from the excerpts independently of the prediction table. The scores describe agreement with those annotations on this selected sample.
 
 ### RQ5 (Elective extension) — Replicating the named actor evaluation
 
@@ -1356,7 +1356,7 @@ with open(sys.argv[3], 'w', encoding='utf-8') as handle:
 if (is.null(ner_results)) {
   cat("Set `PICKERING_NER_PYTHON` to a Python executable with spaCy and `en_core_web_sm` to compute these scores.\n")
 } else {
-  cat(sprintf(paste0("The draft reference contains **%d named actor mentions in %d of %d excerpts**. ",
+  cat(sprintf(paste0("The reference annotations contain **%d named actor mentions in %d of %d excerpts**. ",
                      "spaCy returned **%d candidate spans across %d excerpts** (spaCy / model versions `%s`). ",
                      "The starting list recovered **%d additional exact mentions** when combined with spaCy.\n\n"),
               ner_results$reference_mentions, ner_results$excerpts_with_mentions, ner_results$excerpts,
@@ -1367,13 +1367,13 @@ if (is.null(ner_results)) {
     scores[[metric]] <- ifelse(is.na(scores[[metric]]), "—", sprintf("%.1f%%", 100 * scores[[metric]]))
   }
   print(knitr::kable(scores, col.names = c("Method", "Matches", "Extra", "Missed", "Precision", "Recall", "F1"),
-                     caption = "Provisional named actor extraction scores for the register excerpts."))
+                     caption = "Named actor extraction scores for the selected register excerpts."))
   cat("\n\n")
-  print(knitr::kable(ner_results$coverage, caption = "Exact spans recovered by affiliation in the draft reference."))
+  print(knitr::kable(ner_results$coverage, caption = "Exact spans recovered by affiliation in the annotated reference."))
 }
 ```
 
-When the score requires both span and type, a correct name with the wrong type counts as an extra prediction and a missed reference mention. In E035 and E045, spaCy finds *Bangas* but treats it as a person. In E073, it returns *Ko* inside *Ko-a-luts*. The starting list recovers *Hak-kas* (E059) and two full mentions of *Pepo-hoan* (E022 and E091), while *Ko-a-luts* and *Pi-ki-ling* (E068) still need review. For this sample, using both searches would give a reader a more complete set of names to check. To estimate performance on continuous memoir prose, I would annotate a separate sample of page-linked passages drawn across the book.
+When the score requires both span and type, a correct name with the wrong type counts as an extra prediction and a missed reference mention. In E035 and E045, spaCy finds *Bangas* but treats it as a person. In E073, it returns *Ko* inside *Ko-a-luts*. The starting list recovers *Hak-kas* (E059) and two full mentions of *Pepo-hoan* (E022 and E091), while neither method recovers the full spans for *Ko-a-luts* (E073) or *Pi-ki-ling* (E068). Combining the searches improves exact-span recovery in this sample. The scores apply to the selected register excerpts.
 
 ::: {.content-visible when-format="html"}
 <details>

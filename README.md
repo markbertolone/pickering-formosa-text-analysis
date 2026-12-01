@@ -16,8 +16,8 @@ This project examines how W. A. Pickering describes Indigenous actors and respon
 | --- | --- |
 | RQ1 (Inductive), named actors and wordings | Three-method discovery audit and the full comparison of 71 audited wordings |
 | RQ2 (Inductive), recurring phrases and chapter vocabulary | Phrase frequencies and chapter TF-IDF heatmap |
-| RQ3 (Deductive), response categories and dictionary evaluation | Preliminary dictionary flags and page-linked contextual check |
+| RQ3 (Deductive), response categories and dictionary evaluation | Dictionary screening results and page-linked contextual check |
 | RQ4 (Deductive), political action and encounter context | Evidence tables for reviewed encounters and comparative counts |
-| RQ5 (Elective extension), named entity recognition | spaCy and spelling-list comparison, provisional scores, and the excerpt-level review table |
+| RQ5 (Elective extension), named entity recognition | spaCy and spelling-list comparison, scores for the 64 selected excerpts, and the excerpt-level evidence table |
 
-The chapter word-count chart is under **Corpus inputs and verification**. The full register is under **Appendix — Encounter register**. The elective evaluation uses [draft reference annotations](analysis/pickering-final-project/pickering-ner-reference.csv) that are pending author review.
+The chapter word-count chart is under **Corpus inputs and verification**. The full register is under **Appendix — Encounter register**. The elective evaluation compares spaCy and the spelling list against [AI-assisted reference annotations](analysis/pickering-final-project/pickering-ner-reference.csv) for 64 selected encounter excerpts.

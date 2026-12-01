@@ -2223,7 +2223,7 @@ vertical-align: -.125em;
   <li><a href="#encounter-register-spot-check" id="toc-encounter-register-spot-check" class="nav-link" data-scroll-target="#encounter-register-spot-check">Encounter register spot check</a></li>
   <li><a href="#coding-native-in-context" id="toc-coding-native-in-context" class="nav-link" data-scroll-target="#coding-native-in-context">Coding <em>native</em> in context</a></li>
   </ul></li>
-  <li><a href="#analysis-and-validation-plan" id="toc-analysis-and-validation-plan" class="nav-link" data-scroll-target="#analysis-and-validation-plan">Analysis and validation plan</a></li>
+  <li><a href="#analysis-validation-and-outputs" id="toc-analysis-validation-and-outputs" class="nav-link" data-scroll-target="#analysis-validation-and-outputs">Analysis, validation, and outputs</a></li>
   <li><a href="#rq1-inductive-actor-inventory-and-frequency-outputs" id="toc-rq1-inductive-actor-inventory-and-frequency-outputs" class="nav-link" data-scroll-target="#rq1-inductive-actor-inventory-and-frequency-outputs">RQ1 (Inductive) — Actor inventory and frequency outputs</a>
   <ul class="collapse">
   <li><a href="#rq1.1-inductive-discovery-frequencies-and-spelling-variants" id="toc-rq1.1-inductive-discovery-frequencies-and-spelling-variants" class="nav-link" data-scroll-target="#rq1.1-inductive-discovery-frequencies-and-spelling-variants">RQ1.1 (Inductive) — Discovery, frequencies, and spelling variants</a></li>
@@ -2294,7 +2294,7 @@ Indigenous Response to Foreign Powers:</p></h1>
 <div id="word-manuscript">
 <section id="abstract" class="level2">
 <h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
-<p><em>Taiwan’s Indigenous Peoples survived centuries of interaction with competing imperial powers. Their historical communities variously resisted, accommodated, avoided, cooperated with, and fought these foreign incursions. These First Peoples of Formosa (Taiwan) present an opportunity to examine historical Indigenous strategic behavior. This project represents a small puzzle piece in the overall search for archetypal Indigenous responses to external power across history. Drawing on secondary history sources, the project applies an emerging conceptual framework to Pickering’s (1898) Pioneering in Formosa as a primary source corpus. Through text-analytic methods, the study identifies and characterizes passages depicting Indigenous interactions with external actors during the nineteenth century. A separate Quarto document combines actor-label frequencies, recurring phrase analysis, and term frequency–inverse document frequency in R and Python coding languages. The code concludes by sorting selected encounters via a six-category dictionary and attempts a named entity recognition pilot for Pickering’s Victorian memoir.</em></p>
+<p><em>Taiwan’s Indigenous Peoples survived centuries of interaction with competing imperial powers. Their historical communities variously resisted, accommodated, avoided, cooperated with, and fought these foreign incursions. These First Peoples of Formosa (Taiwan) present an opportunity to examine historical Indigenous strategic behavior. This project represents a small puzzle piece in the overall search for archetypal Indigenous responses to external power across history. Drawing on secondary history sources, the project applies an emerging conceptual framework to Pickering’s (1898) Pioneering in Formosa as a primary source corpus. Through text-analytic methods, the study identifies and characterizes passages depicting Indigenous interactions with external actors during the nineteenth century. A separate Quarto document combines actor-label frequencies, recurring phrase analysis, and term frequency–inverse document frequency in R and Python coding languages. The code concludes by sorting selected encounters via a six-category dictionary and evaluates named entity recognition on selected excerpts from Pickering’s Victorian memoir.</em></p>
 <p><strong>Keywords:</strong> Taiwan, Formosa, Indigenous, Native, First Peoples.</p>
 </section>
 <section id="introduction" class="level1">
@@ -2333,7 +2333,7 @@ Indigenous Response to Foreign Powers:</p></h1>
 </section>
 <section id="operationalized-research-questions" class="level1">
 <h1>4. Operationalized Research Questions</h1>
-<p>This project examines representations of Indigenous actors and their responses to external power Pickering’s (1898) <em>Pioneering in Formosa</em>. The research design follows the six phases of the Cross-Industry Standard Process for Data Mining (CRISP-DM): understanding and research purpose; data understanding; data preparation; modeling; evaluation; and deployment. The conceptual framework proposes draft response categories for contextual comparisons. The memoir supports descriptive analysis of Pickering’s representations, but it cannot independently establish Indigenous motives or causal explanations. I use the discrete encounter as the unit of political comparison, with page-linked passages of evidence as who acted, what they did, and which powers participated.</p>
+<p>This project examines representations of Indigenous actors and their responses to external power Pickering’s (1898) <em>Pioneering in Formosa</em>. The research design follows the six phases of the Cross-Industry Standard Process for Data Mining (CRISP-DM): understanding and research purpose; data understanding; data preparation; modeling; evaluation; and deployment. The conceptual framework defines response categories for contextual comparisons. The memoir supports descriptive analysis of Pickering’s representations, but it cannot independently establish Indigenous motives or causal explanations. I use the discrete encounter as the unit of political comparison, with page-linked passages of evidence as who acted, what they did, and which powers participated.</p>
 <p>I drafted the following five research questions via significant iteration with ChatGPT and Claude large-language models across several months: two inductive, two deductive, and one elective extension (OpenAI, 2026; Anthropic, 2026).</p>
 <section id="rq1-inductiveactor-inventory-and-frequencies" class="level2">
 <h2 class="anchored" data-anchor-id="rq1-inductiveactor-inventory-and-frequencies">4.1. RQ1 (Inductive)—Actor inventory and frequencies</h2>
@@ -2381,12 +2381,12 @@ Indigenous Response to Foreign Powers:</p></h1>
 </section>
 <section id="deductive-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="deductive-analysis">5.3. Deductive analysis</h2>
-<p>For RQ3 (Deductive), I applied the existing six-category dictionary to supporting excerpts from register entries classified as discrete episodes. The categories were armed resistance, withdrawal or avoidance, accommodation, selective cooperation, alliance, and brokerage. Dictionary matches flagged wording for contextual review. More than one response category can apply to the same passage when the evidence supports each. The planned evaluation will compare dictionary flags with researcher coding of complete passages in a held-out sample that includes both flagged and unflagged cases.</p>
+<p>For RQ3 (Deductive), I applied the existing six-category dictionary to supporting excerpts from register entries classified as discrete episodes. The categories were armed resistance, withdrawal or avoidance, accommodation, selective cooperation, alliance, and brokerage. Dictionary matches flagged wording for contextual review. More than one response category can apply to the same passage when the evidence supports each. The Quarto supplement compares dictionary flags with contextual codes for eight selected passages that include flagged and unflagged cases.</p>
 <p>For RQ4 (Deductive), I reviewed selected encounters against the source scan and coded who acted, what action Pickering described, and which external powers participated. The procedure distinguishes state representatives from settlers, traders, and other participants where the text permits. A state counts as a participant when the episode documents its involvement. An encounter identifier links repeated or adjacent accounts of the same episode. Comparisons of response shares by actor type or number of external powers require applying these rules consistently across the encounter set.</p>
 </section>
 <section id="elective-extension-and-reproducibility" class="level2">
 <h2 class="anchored" data-anchor-id="elective-extension-and-reproducibility">5.4. Elective extension and reproducibility</h2>
-<p>For RQ5 (Elective extension), I applied Python’s pretrained spaCy en_core_web_sm named entity recognition model to the episode excerpts. I retained the predicted text spans, entity labels, and excerpt identifiers for review. The planned evaluation will compare the predictions with manually annotated mentions and assess whether the model found the full name and assigned the appropriate category.</p>
+<p>For RQ5 (Elective extension), I applied Python’s pretrained spaCy en_core_web_sm named entity recognition model to the episode excerpts. I retained the predicted text spans, entity labels, and excerpt identifiers. The Quarto supplement compares predictions against AI-assisted reference annotations and reports exact-span and type-aware scores for the selected excerpts.</p>
 <p>I used R for corpus preparation, text analysis, dictionary screening, and visualization, and Python for named entity recognition. The code-visible Quarto report brings the two workflows together and records the steps needed to reproduce the tables and figures. The curated public GitHub repository provides a venue for sharing selected materials from that workflow.</p>
 </section>
 </section>
@@ -2415,7 +2415,7 @@ Indigenous Response to Foreign Powers:</p></h1>
 </section>
 <section id="rq5-elective-extensionnamed-entity-recognition-1" class="level2">
 <h2 class="anchored" data-anchor-id="rq5-elective-extensionnamed-entity-recognition-1">6.5. RQ5 (Elective extension)—Named entity recognition</h2>
-<p>The spaCy pilot surfaced candidate names and exposed two problems with automated extraction from historical text. The model classified Bangas as a person in excerpts where it actually names a community. It also extracted Ko from Ko-a-luts, returning only part of the name. These examples distinguish errors in classification from errors in identifying the full name. They show where model output can help locate candidates for review. Measuring accuracy requires a manually annotated sample of eligible mentions.</p>
+<p>The spaCy pilot surfaced candidate names and exposed two problems with automated extraction from historical text. The model classified Bangas as a person in excerpts where it actually names a community. It also extracted Ko from Ko-a-luts, returning only part of the name. These examples distinguish errors in classification from errors in identifying the full name. They show where model output can help locate candidates for review. The Quarto supplement reports extraction scores against the reference annotations for the selected excerpts.</p>
 </section>
 </section>
 <section id="discussion-and-recommendations-for-future-research" class="level1">
@@ -2719,7 +2719,7 @@ Supplementary figure 1: Word-token counts by chapter from the cleaned corpus in
 </div>
 </div>
 </div>
-<p>During passage review, I will preserve Pickering’s labels and document any sourced modern identification. I will resolve each use of <em>native</em> in context, keep unresolved referents visible, and record actor mentions, actions, and encounter participation independently.</p>
+<p>The passage-review procedure preserves Pickering’s labels and documents sourced modern identifications. Contextual coding distinguishes the referents of <em>native</em> where the passage supports an identification, allows an unresolved category, and records actor mentions, actions, and encounter participation separately.</p>
 </section>
 <section id="chapter-boundaries-in-the-scan" class="level3">
 <h3 class="anchored" data-anchor-id="chapter-boundaries-in-the-scan">Chapter boundaries in the scan</h3>
@@ -2996,11 +2996,11 @@ Supplementary figure 1: Word-token counts by chapter from the cleaned corpus in
 </table>
 </div>
 </div>
-<p>All <strong>4 sampled excerpts</strong> matched their cited pages. The surrounding text describes displaced Indigenous people and Chinese labourers (E002), Dutch administration and Indigenous communities (E005), and Christian converts helping the Dutch resist (E007). E014 establishes religious affiliation, while the phrase leaves Indigenous or Chinese identification unresolved. Other passages cited by those entries and the rest of the register still need review.</p>
+<p>All <strong>4 sampled excerpts</strong> matched their cited pages. The surrounding text describes displaced Indigenous people and Chinese labourers (E002), Dutch administration and Indigenous communities (E005), and Christian converts helping the Dutch resist (E007). E014 establishes religious affiliation, while the phrase leaves Indigenous or Chinese identification unresolved. The page-match result covers the sampled excerpts and their cited pages.</p>
 </section>
 <section id="coding-native-in-context" class="level3">
 <h3 class="anchored" data-anchor-id="coding-native-in-context">Coding <em>native</em> in context</h3>
-<p>These three occurrences show how I will code Pickering’s wording in RQ1 (Inductive). I retain the original phrase and its page reference, then record the contextual interpretation.</p>
+<p>These three examples illustrate the contextual coding rules for Pickering’s wording in RQ1 (Inductive). I retain the original phrase and its page reference, then record the contextual interpretation.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -3044,8 +3044,8 @@ Supplementary figure 1: Word-token counts by chapter from the cleaned corpus in
 </table>
 </section>
 </section>
-<section id="analysis-and-validation-plan" class="level2">
-<h2 class="anchored" data-anchor-id="analysis-and-validation-plan">Analysis and validation plan</h2>
+<section id="analysis-validation-and-outputs" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-validation-and-outputs">Analysis, validation, and outputs</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -3056,7 +3056,7 @@ Supplementary figure 1: Word-token counts by chapter from the cleaned corpus in
 <tr class="header">
 <th>Question</th>
 <th>Evidence and checks</th>
-<th>Planned output</th>
+<th>Output</th>
 </tr>
 </thead>
 <tbody>
@@ -3082,8 +3082,8 @@ Supplementary figure 1: Word-token counts by chapter from the cleaned corpus in
 </tr>
 <tr class="odd">
 <td>RQ5 (Elective extension)</td>
-<td>Review spaCy predictions in context for incorrect boundaries and categories.</td>
-<td>Examples of span and classification errors</td>
+<td>Compare spaCy and the spelling list with reference annotations for the same excerpts.</td>
+<td>Extraction scores, coverage by affiliation, and examples of span and classification errors</td>
 </tr>
 </tbody>
 </table>
@@ -4885,7 +4885,7 @@ Review the volume of unfiltered candidates generated by each search
 </table>
 </div>
 </div>
-<p>The text-layer search found <strong>48 candidate occurrences</strong> of <em>native</em> and <em>natives</em>. The three examples above establish how to handle distinct referents. I will use the page-linked contexts below to review the remaining hits.</p>
+<p>The text-layer search found <strong>48 candidate occurrences</strong> of <em>native</em> and <em>natives</em>. The three examples above establish how to handle distinct referents. The page-linked contexts show where each candidate occurs and provide the wording needed for attribution.</p>
 <details>
 <summary>
 Review every candidate occurrence of native or natives
@@ -5363,7 +5363,7 @@ Review every candidate occurrence of native or natives
 </table>
 </div>
 </div>
-<p>The analysis covers <strong>65 distinct excerpts</strong>. Across them, <strong>12 bigrams</strong> and <strong>3 trigrams</strong> appeared in two or more excerpts. The table shows up to ten of each. For example, <em>with a guide</em> appears in E029 and E032, which record separate offers of assistance in Chapter X. Excerpt counts show how widely a phrase recurs within this selection. I will check the surrounding passages before interpreting recurring wording.</p>
+<p>The analysis covers <strong>65 distinct excerpts</strong>. Across them, <strong>12 bigrams</strong> and <strong>3 trigrams</strong> appeared in two or more excerpts. The table shows up to ten of each. For example, <em>with a guide</em> appears in E029 and E032, which record separate offers of assistance in Chapter X. Excerpt counts show how widely a phrase recurs within this selection. The linked passages provide the context for interpreting recurring wording.</p>
 </section>
 <section id="rq2.2-inductive-distinctive-chapter-vocabulary" class="level3">
 <h3 class="anchored" data-anchor-id="rq2.2-inductive-distinctive-chapter-vocabulary">RQ2.2 (Inductive) Distinctive chapter vocabulary</h3>
@@ -5691,10 +5691,10 @@ Supplementary figure 2: TF-IDF across chapters for the first-ranked term from e
 </table>
 </div>
 </div>
-<p>The Lab 5 dictionary flagged <strong>17 of 64 episode excerpts</strong>. The category counts can overlap. For example, the lab dictionary can flag wording that describes an external actor, so each flag still needs an actor and action check.</p>
+<p>The Lab 5 dictionary flagged <strong>17 of 64 episode excerpts</strong>. The category counts can overlap. A flag can describe an external actor’s action, so the comparison treats dictionary hits as screening results.</p>
 <section id="rq3.1rq3.2-deductive-contextual-check-of-the-dictionary" class="level3">
 <h3 class="anchored" data-anchor-id="rq3.1rq3.2-deductive-contextual-check-of-the-dictionary">RQ3.1–RQ3.2 (Deductive) — Contextual check of the dictionary</h3>
-<p>For this diagnostic check, Codex reviewed the cited pages for eight entries drawn to illustrate clear cases, ambiguous wording, and missed responses. The contextual labels are provisional readings of the Indigenous actor’s action within the focal passage. The dictionary uses the original excerpts and original rules. The two sources of evidence differ in scope. For example, an excerpt can describe the U.S. force’s retreat, while the surrounding passage shows the Indigenous defenders’ armed resistance. This purposively selected set supports an error diagnosis and sample shares. A separately annotated evaluation set remains necessary for estimating accuracy across the corpus.</p>
+<p>For this diagnostic check, Codex reviewed the cited pages for eight entries drawn to illustrate clear cases, ambiguous wording, and missed responses. The contextual labels record how the Indigenous actor’s action was interpreted in each focal passage. The dictionary uses the original excerpts and original rules. The two sources of evidence differ in scope. For example, an excerpt can describe the U.S. force’s retreat, while the surrounding passage shows the Indigenous defenders’ armed resistance. This purposively selected set supports error diagnosis and sample-level shares. All diagnostic results apply to these eight passages.</p>
 <ol type="1">
 <li><strong>Review the same eight passages.</strong> Use the register to locate E002, E022, E026, E047, E061, E070, E073, and E082 in the scan. Identify the Indigenous actor and record every response category supported by the focal action. Leave the response blank when none applies.</li>
 <li><strong>Match flags and readings by record ID.</strong> For each category, tally passages where the flag and contextual reading agree on its presence, where only the flag identifies it, and where only the contextual reading identifies it.</li>
@@ -5947,7 +5947,7 @@ Supplementary figure 2: TF-IDF across chapters for the first-ranked term from e
 <td><a href="#encounter-E007">E007</a>, IV, printed 45 / PDF 79</td>
 <td>Christian converts aligned with the Dutch</td>
 <td>Assist the Dutch resistance.</td>
-<td>Record the assistance and review Indigenous group identification using the linked narrative before aggregation.</td>
+<td>The passage describes the converts’ assistance. Their community affiliation is unresolved.</td>
 </tr>
 <tr class="odd">
 <td><a href="#encounter-E070">E070</a>, XV, printed 179 / PDF 239</td>
@@ -6189,7 +6189,7 @@ Supplementary figure 2: TF-IDF across chapters for the first-ranked term from e
 </section>
 <section id="rq5-elective-extension-evaluating-named-actor-extraction" class="level2">
 <h2 class="anchored" data-anchor-id="rq5-elective-extension-evaluating-named-actor-extraction">RQ5 (Elective extension) — Evaluating named actor extraction</h2>
-<p>The spaCy pilot becomes a scored evaluation of the 64 <strong>Episode</strong> excerpts used by the dictionary pilot. The unit is one mention at a specific position in an excerpt. The reference includes named people, communities or other named groups, institutions, and political entities where the name refers to a participant. An unnamed role, a generic descriptor, a place used only as a location, or a collective name used only for a language is outside this scope. The annotation marks the name as printed, excluding courtesy titles and generic labels and keeping internal hyphens. It covers names visible in the excerpt. Codex drafted the reference by reading the excerpts separately from the prediction table. <strong>The labels and scores are provisional pending author review.</strong></p>
+<p>The named actor extraction pilot compares spaCy and a fixed spelling list on the 64 <strong>Episode</strong> excerpts used by the dictionary screening. The unit is one mention at a specific position in an excerpt. The reference includes named people, communities or other named groups, institutions, and political entities where the name refers to a participant. An unnamed role, a generic descriptor, a place used only as a location, or a collective name used only for a language is outside this scope. The annotation marks the name as printed, excluding courtesy titles and generic labels and keeping internal hyphens. It covers names visible in the excerpt. Codex produced the reference annotations from the excerpts independently of the prediction table. The scores describe agreement with those annotations on this selected sample.</p>
 <section id="rq5-elective-extension-replicating-the-named-actor-evaluation" class="level3">
 <h3 class="anchored" data-anchor-id="rq5-elective-extension-replicating-the-named-actor-evaluation">RQ5 (Elective extension) — Replicating the named actor evaluation</h3>
 <ol type="1">
@@ -6340,7 +6340,7 @@ Supplementary figure 2: TF-IDF across chapters for the first-ranked term from e
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.null</span>(ner_results)) {</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Set `PICKERING_NER_PYTHON` to a Python executable with spaCy and `en_core_web_sm` to compute these scores.</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="fu">paste0</span>(<span class="st">&quot;The draft reference contains **%d named actor mentions in %d of %d excerpts**. &quot;</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="fu">paste0</span>(<span class="st">&quot;The reference annotations contain **%d named actor mentions in %d of %d excerpts**. &quot;</span>,</span>
 <span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>                     <span class="st">&quot;spaCy returned **%d candidate spans across %d excerpts** (spaCy / model versions `%s`). &quot;</span>,</span>
 <span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>                     <span class="st">&quot;The starting list recovered **%d additional exact mentions** when combined with spaCy.</span><span class="sc">\n\n</span><span class="st">&quot;</span>),</span>
 <span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>              ner_results<span class="sc">$</span>reference_mentions, ner_results<span class="sc">$</span>excerpts_with_mentions, ner_results<span class="sc">$</span>excerpts,</span>
@@ -6351,13 +6351,13 @@ Supplementary figure 2: TF-IDF across chapters for the first-ranked term from e
 <span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>    scores[[metric]] <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(scores[[metric]]), <span class="st">&quot;—&quot;</span>, <span class="fu">sprintf</span>(<span class="st">&quot;%.1f%%&quot;</span>, <span class="dv">100</span> <span class="sc">*</span> scores[[metric]]))</span>
 <span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(knitr<span class="sc">::</span><span class="fu">kable</span>(scores, <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Method&quot;</span>, <span class="st">&quot;Matches&quot;</span>, <span class="st">&quot;Extra&quot;</span>, <span class="st">&quot;Missed&quot;</span>, <span class="st">&quot;Precision&quot;</span>, <span class="st">&quot;Recall&quot;</span>, <span class="st">&quot;F1&quot;</span>),</span>
-<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>                     <span class="at">caption =</span> <span class="st">&quot;Provisional named actor extraction scores for the register excerpts.&quot;</span>))</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>                     <span class="at">caption =</span> <span class="st">&quot;Named actor extraction scores for the selected register excerpts.&quot;</span>))</span>
 <span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span>
-<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(knitr<span class="sc">::</span><span class="fu">kable</span>(ner_results<span class="sc">$</span>coverage, <span class="at">caption =</span> <span class="st">&quot;Exact spans recovered by affiliation in the draft reference.&quot;</span>))</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(knitr<span class="sc">::</span><span class="fu">kable</span>(ner_results<span class="sc">$</span>coverage, <span class="at">caption =</span> <span class="st">&quot;Exact spans recovered by affiliation in the annotated reference.&quot;</span>))</span>
 <span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The draft reference contains <strong>16 named actor mentions in 16 of 64 excerpts</strong>. spaCy returned <strong>18 candidate spans across 17 excerpts</strong> (spaCy / model versions <code>3.8.16 / 3.8.0</code>). The starting list recovered <strong>3 additional exact mentions</strong> when combined with spaCy.</p>
+<p>The reference annotations contain <strong>16 named actor mentions in 16 of 64 excerpts</strong>. spaCy returned <strong>18 candidate spans across 17 excerpts</strong> (spaCy / model versions <code>3.8.16 / 3.8.0</code>). The starting list recovered <strong>3 additional exact mentions</strong> when combined with spaCy.</p>
 <table class="caption-top table">
-<caption>Provisional named actor extraction scores for the register excerpts.</caption>
+<caption>Named actor extraction scores for the selected register excerpts.</caption>
 <colgroup>
 <col style="width: 46%">
 <col style="width: 9%">
@@ -6418,7 +6418,7 @@ Supplementary figure 2: TF-IDF across chapters for the first-ranked term from e
 </tbody>
 </table>
 <table class="caption-top table">
-<caption>Exact spans recovered by affiliation in the draft reference.</caption>
+<caption>Exact spans recovered by affiliation in the annotated reference.</caption>
 <colgroup>
 <col style="width: 26%">
 <col style="width: 20%">
@@ -6459,7 +6459,7 @@ Supplementary figure 2: TF-IDF across chapters for the first-ranked term from e
 </tr>
 </tbody>
 </table>
-<p>When the score requires both span and type, a correct name with the wrong type counts as an extra prediction and a missed reference mention. In E035 and E045, spaCy finds <em>Bangas</em> but treats it as a person. In E073, it returns <em>Ko</em> inside <em>Ko-a-luts</em>. The starting list recovers <em>Hak-kas</em> (E059) and two full mentions of <em>Pepo-hoan</em> (E022 and E091), while <em>Ko-a-luts</em> and <em>Pi-ki-ling</em> (E068) still need review. For this sample, using both searches would give a reader a more complete set of names to check. To estimate performance on continuous memoir prose, I would annotate a separate sample of page-linked passages drawn across the book.</p>
+<p>When the score requires both span and type, a correct name with the wrong type counts as an extra prediction and a missed reference mention. In E035 and E045, spaCy finds <em>Bangas</em> but treats it as a person. In E073, it returns <em>Ko</em> inside <em>Ko-a-luts</em>. The starting list recovers <em>Hak-kas</em> (E059) and two full mentions of <em>Pepo-hoan</em> (E022 and E091), while neither method recovers the full spans for <em>Ko-a-luts</em> (E073) or <em>Pi-ki-ling</em> (E068). Combining the searches improves exact-span recovery in this sample. The scores apply to the selected register excerpts.</p>
 <details>
 <summary>
 Inspect the full mention-by-mention evaluation and register links
